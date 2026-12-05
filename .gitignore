@@ -66,3 +66,14 @@ __pycache__/
 # Claude Code 개인 설정 (팀 공유용은 .claude/settings.json)
 .claude/settings.local.json
 CLAUDE.local.md
+
+# ===== 유료 Asset Store 패키지 (공개 저장소에 재배포 금지, EULA) =====
+# 각자 로컬에서 import. README의 "필수 유료 에셋" 참고
+/[Aa]ssets/ThirdParty/RealToon/
+/[Aa]ssets/ThirdParty/RealToon.meta
+/[Aa]ssets/ThirdParty/MagicaCloth2/
+/[Aa]ssets/ThirdParty/MagicaCloth2.meta
+/[Aa]ssets/ThirdParty/CombatGirlsCharacterPack/
+/[Aa]ssets/ThirdParty/CombatGirlsCharacterPack.meta
+/[Aa]ssets/Plugins/RootMotion/
+/[Aa]ssets/Plugins/RootMotion.meta

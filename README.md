@@ -119,6 +119,26 @@ git switch -c feature/dash
 git push -u origin feature/dash   # 이후 GitHub에서 develop 대상으로 PR
 ```
 
+## 필수 유료 Asset Store 패키지 (git에 없음)
+아래 패키지는 유료라 공개 저장소에 재배포하면 Asset Store EULA 위반이다. `.gitignore`로 제외했으니 **PC마다 각자 계정으로 받아 import**한다. URP 변환 결과도 로컬에만 남는다.
+
+| 패키지 | import 위치 |
+|---|---|
+| RealToon | `Assets/ThirdParty/RealToon/` |
+| Magica Cloth 2 | `Assets/ThirdParty/MagicaCloth2/` |
+| Combat Girls Character Pack | `Assets/ThirdParty/CombatGirlsCharacterPack/` |
+| Final IK (RootMotion) | `Assets/Plugins/RootMotion/` (패키지 기본 경로 그대로) |
+
+`Assets/Plugins/`는 폴더 GUID를 고정하려고 `.gitkeep`과 `Plugins.meta`만 커밋한다.
+
+### URP 설정 (import 직후 머티리얼이 분홍색일 때)
+1. **RealToon**: `RealToon/RealToon Shader Packages/SRP (LWRP - URP - HDRP)/URP/Unity 6/RealToon URP (Unity 6.3 and 6.4).unitypackage`를 더블클릭해 import.
+2. **Combat Girls**: 머티리얼이 Built-in Standard 셰이더라 URP에서 분홍색이다. 팩에 든 `Unity Chan Toon Shader - SDF - Unity6_URP_Rifle.unitypackage`를 import한다. 이 패키지가 Unity Toon Shader(`com.unity.toonshader`)를 요구하면 Package Manager에서 먼저 설치한다.
+3. 그래도 Standard에 남은 머티리얼은 **Window > Rendering > Render Pipeline Converter > Built-in to URP > Material Upgrade**로 변환한다. 또는 `Universal Render Pipeline/Lit`로 바꾸고 Base Map·Color를 유지한다.
+4. **Magica Cloth 2**: 예제 머티리얼은 Shader Graph라 URP에서 그대로 컴파일되는지만 확인한다. 예제 폴더는 선택 사항이다.
+5. **Final IK**: 데모 머티리얼 31개 중 25개는 이미 URP Lit이다. 나머지(Standard 3개 등)는 데모용이라 3번 변환기로 같이 바꾸면 된다.
+6. 확인: Console에 셰이더 컴파일 에러가 없고, 프리팹이 분홍색이 아니면 완료.
+
 ## MCP for Unity
 `Packages/manifest.json`에 [MCP for Unity](https://github.com/CoplayDev/unity-mcp)가 `#v10.3.0` 태그로 고정돼 있다. `#main`으로 두면 클론 시점마다 다른 커밋을 받을 수 있어서 태그로 고정했다. 올릴 때는 manifest의 태그를 바꾼다.
 
